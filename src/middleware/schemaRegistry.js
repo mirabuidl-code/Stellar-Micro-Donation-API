@@ -10,6 +10,7 @@
 
 // cache-bound: schemas registered by application modules.
 const schemaRegistry = new Map();
+const { isValidStellarPublicKey } = require('../utils/validators');
 
 /**
  * Register a schema with multiple versions in the central registry.
@@ -220,9 +221,9 @@ registerSchema('createDonation', {
           type: 'string',
           required: true,
           minLength: 56,
-          maxLength: 56,
-          pattern: /^G[A-Z2-7]{55}$/,
-          description: 'Stellar public key of the recipient'
+          maxLength: 69,
+          validate: (value) => isValidStellarPublicKey(value) || 'recipient must be a valid Stellar public or muxed account address',
+          description: 'Stellar public or muxed account address of the recipient'
         },
         memo: {
           type: 'string',
@@ -255,9 +256,9 @@ registerSchema('createDonation', {
           type: 'string',
           required: true,
           minLength: 56,
-          maxLength: 56,
-          pattern: /^G[A-Z2-7]{55}$/,
-          description: 'Stellar public key of the recipient'
+          maxLength: 69,
+          validate: (value) => isValidStellarPublicKey(value) || 'recipient must be a valid Stellar public or muxed account address',
+          description: 'Stellar public or muxed account address of the recipient'
         },
         currency: {
           type: 'string',
